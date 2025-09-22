@@ -1,0 +1,1461 @@
+{
+	"info": {
+		"_postman_id": "90beb22b-4f58-4bfb-a071-7cc77f7496c7",
+		"name": "qura_properties",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47150003",
+		"_collection_link": "https://security-explorer-66566915-7987225.postman.co/workspace/Sriram-Neelamegam's-Workspace~4bbbac3b-83b0-40bd-8e96-a3401c510945/collection/47150003-90beb22b-4f58-4bfb-a071-7cc77f7496c7?action=share&source=collection_link&creator=47150003"
+	},
+	"item": [
+		{
+			"name": "properties",
+			"item": [
+				{
+					"name": "add.php",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNCIsInJvbGUiOiJhZG1pbiIsImVtYWlsIjoicWFkc0BnbWFpbC5jb20iLCJwaG9uZSI6Iis5MTk4NzY1NDMyMTAiLCJpYXQiOjE3NTc5MTM0ODgsImV4cCI6MTc1NzkxNzA4OH0.Fv04QYezG6yznag42E0yKs5U_PsgZoHLEQV2B7yebNM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "property_name",
+									"value": "summa entry",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "college campus",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "latitude",
+									"value": "11.0827",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "longitude",
+									"value": "90.2707",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "beds",
+									"value": "10",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "baths",
+									"value": "8",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "sqft",
+									"value": "100000",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "parking",
+									"value": "20",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "year_built",
+									"value": "2019",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "price",
+									"value": "100000000",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "property_thumbnail",
+									"type": "file",
+									"src": "/C:/Users/dheer/Downloads/logo.png.png"
+								},
+								{
+									"key": "gallery_img",
+									"type": "file",
+									"src": [
+										"/C:/Users/dheer/Downloads/Observability und IT Monitoring mit WOTAN GH Informatik GmbH-bb9d4e76.png",
+										"/C:/Users/dheer/Downloads/Guide-Exploring-IT-systems-monitoring--qvjtao4r49fexmx4w34hyndvme2rgahafa8zczw41e.webp",
+										"/C:/Users/dheer/Downloads/20210228_system_monitoring_elk_header.png"
+									]
+								},
+								{
+									"key": "property_documents",
+									"type": "file",
+									"src": "/C:/Users/dheer/Downloads/invoice_30.pdf"
+								},
+								{
+									"key": "category_id",
+									"value": "4",
+									"type": "text"
+								},
+								{
+									"key": "type_id",
+									"value": "2",
+									"type": "text"
+								},
+								{
+									"key": "property_address",
+									"value": "123 Main Street, Karambakkudi",
+									"type": "text"
+								},
+								{
+									"key": "ownership_details",
+									"value": "owned by Karthick",
+									"type": "text"
+								},
+								{
+									"key": "amenities[]",
+									"value": "parking,Elevator",
+									"type": "text"
+								},
+								{
+									"key": "sqft",
+									"value": "5000",
+									"type": "text"
+								},
+								{
+									"key": "acres",
+									"value": "1.5",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost/qura_properties/properties/add.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"properties",
+								"add.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "view.php",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNCIsInJvbGUiOiJhZG1pbiIsImVtYWlsIjoicWFkc0BnbWFpbC5jb20iLCJwaG9uZSI6Iis5MTk4NzY1NDMyMTAiLCJpYXQiOjE3NTc2NzE1MzQsImV4cCI6MTc1NzY3NTEzNH0.lIhjynBgDXtOQwlrK_tZGbdLnz04Wqg15xF8H9ERcEY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/qura_properties/properties/view.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"properties",
+								"view.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update.php",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNCIsInJvbGUiOiJhZG1pbiIsImVtYWlsIjoicWFkc0BnbWFpbC5jb20iLCJwaG9uZSI6Iis5MTk4NzY1NDMyMTAiLCJpYXQiOjE3NTc2NzE1MzQsImV4cCI6MTc1NzY3NTEzNH0.lIhjynBgDXtOQwlrK_tZGbdLnz04Wqg15xF8H9ERcEY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "property_id",
+									"value": "4",
+									"type": "text"
+								},
+								{
+									"key": "property_name",
+									"value": "beach House",
+									"type": "text"
+								},
+								{
+									"key": "property_address",
+									"value": "Marina Road, Chennai",
+									"type": "text"
+								},
+								{
+									"key": "gallery_imgs[]",
+									"type": "file",
+									"src": [
+										"/C:/Users/dheer/Downloads/WhatsApp Image 2025-08-15 at 10.36.40 PM.jpeg",
+										"/C:/Users/dheer/Downloads/WhatsApp Image 2025-08-15 at 9.46.03 PM (1).jpeg",
+										"/C:/Users/dheer/Downloads/WhatsApp Image 2025-08-15 at 9.46.03 PM.jpeg"
+									]
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost/qura_properties/properties/update.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"properties",
+								"update.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "search_prop.php",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNCIsInJvbGUiOiJhZG1pbiIsImVtYWlsIjoicWFkc0BnbWFpbC5jb20iLCJwaG9uZSI6Iis5MTk4NzY1NDMyMTAiLCJpYXQiOjE3NTc2NzE1MzQsImV4cCI6MTc1NzY3NTEzNH0.lIhjynBgDXtOQwlrK_tZGbdLnz04Wqg15xF8H9ERcEY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/qura_properties/properties/search_prop.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"properties",
+								"search_prop.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete.php",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/qura_properties/properties/delete.php?property_id=3",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"properties",
+								"delete.php"
+							],
+							"query": [
+								{
+									"key": "property_id",
+									"value": "3"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "auth",
+			"item": [
+				{
+					"name": "register.php",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Qads\",\r\n  \"email\": \"Qads@gmail.com\",\r\n  \"password\": \"Qads@123\",\r\n  \"phone\": \"+919874563210\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/qura_properties/auth/register.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"auth",
+								"register.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login.php",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \r\n  \"email\": \"qads@gmail.com\",\r\n  \"password\": \"Qads@123\"\r\n  \r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/qura_properties/auth/login.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"auth",
+								"login.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "logout.php",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/qura_properties/auth/logout.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"auth",
+								"logout.php"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "enquiries",
+			"item": [
+				{
+					"name": "create.php",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNCIsInJvbGUiOiJhZG1pbiIsImVtYWlsIjoicWFkc0BnbWFpbC5jb20iLCJwaG9uZSI6Iis5MTk4NzY1NDMyMTAiLCJpYXQiOjE3NTc5MTM0ODgsImV4cCI6MTc1NzkxNzA4OH0.Fv04QYezG6yznag42E0yKs5U_PsgZoHLEQV2B7yebNM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"property_id\": 6,\r\n  \"message\": \"I am interested in this property, please share more details.\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/qura_properties/enquiries/create.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"enquiries",
+								"create.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "list.php",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNCIsInJvbGUiOiJhZG1pbiIsImVtYWlsIjoicWFkc0BnbWFpbC5jb20iLCJwaG9uZSI6Iis5MTk4NzY1NDMyMTAiLCJpYXQiOjE3NTc2NzgzMzEsImV4cCI6MTc1NzY4MTkzMX0.4phEZR9blu5HMX4yO_ZxO3wPLMqMDPfWbWeOaM9IT_4",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/qura_properties/enquiries/list.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"enquiries",
+								"list.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "view.php",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNCIsInJvbGUiOiJhZG1pbiIsImVtYWlsIjoicWFkc0BnbWFpbC5jb20iLCJwaG9uZSI6Iis5MTk4NzY1NDMyMTAiLCJpYXQiOjE3NTc2NzgzMzEsImV4cCI6MTc1NzY4MTkzMX0.4phEZR9blu5HMX4yO_ZxO3wPLMqMDPfWbWeOaM9IT_4",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/qura_properties/enquiries/view.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"enquiries",
+								"view.php"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "favourites",
+			"item": [
+				{
+					"name": "add.php",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNCIsInJvbGUiOiJhZG1pbiIsImVtYWlsIjoicWFkc0BnbWFpbC5jb20iLCJwaG9uZSI6Iis5MTk4NzY1NDMyMTAiLCJpYXQiOjE3NTc5MTM0ODgsImV4cCI6MTc1NzkxNzA4OH0.Fv04QYezG6yznag42E0yKs5U_PsgZoHLEQV2B7yebNM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"property_id\": 7\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/qura_properties/favourites/add.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"favourites",
+								"add.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "remove.php",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"property_id\": 5\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/qura_properties/favourites/remove.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"favourites",
+								"remove.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "list.php",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNSIsInJvbGUiOiJ1c2VyIiwiZW1haWwiOiJ0ZXN0QGdtYWlsLmNvbSIsInBob25lIjoiKzkxOTg3NjU1NTU1IiwiaWF0IjoxNzU3NzQzMTk2LCJleHAiOjE3NTc3NDY3OTZ9.AbL7XrIwkfvv0zUVkMn2igFFz2M4e4TzOZNiCPaYimo",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/qura_properties/favourites/list.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"favourites",
+								"list.php"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "payments",
+			"item": [
+				{
+					"name": "plan.php",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNSIsInJvbGUiOiJ1c2VyIiwiZW1haWwiOiJ0ZXN0QGdtYWlsLmNvbSIsInBob25lIjoiKzkxOTg3NjU1NTU1IiwiaWF0IjoxNzU3NzQzMTk2LCJleHAiOjE3NTc3NDY3OTZ9.AbL7XrIwkfvv0zUVkMn2igFFz2M4e4TzOZNiCPaYimo",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/qura_properties/payments/plans.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"payments",
+								"plans.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create.php",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNSIsInJvbGUiOiJ1c2VyIiwiZW1haWwiOiJ0ZXN0QGdtYWlsLmNvbSIsInBob25lIjoiKzkxOTg3NjU1NTU1IiwiaWF0IjoxNzU3NzQ3ODcwLCJleHAiOjE3NTc3NTE0NzB9.D-4iwh_G0dMzPX3Etpq8UZtxUSCAgSIjuYgG2slb7yw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "plan_id",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost/qura_properties/payments/create.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"payments",
+								"create.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "verify_payment.php",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNSIsInJvbGUiOiJ1c2VyIiwiZW1haWwiOiJ0ZXN0QGdtYWlsLmNvbSIsInBob25lIjoiKzkxOTg3NjU1NTU1IiwiaWF0IjoxNzU3NzQ3ODcwLCJleHAiOjE3NTc3NTE0NzB9.D-4iwh_G0dMzPX3Etpq8UZtxUSCAgSIjuYgG2slb7yw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"razorpay_order_id\": \"order_MyRzpTest123\",\r\n  \"razorpay_payment_id\": \"pay_MyRzpPayment123\",\r\n  \"razorpay_signature\": \"5c7d6b1234567890abcdef123456abcdef\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/qura_properties/payments/verify_payment.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"payments",
+								"verify_payment.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "subscribe.php",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNSIsInJvbGUiOiJ1c2VyIiwiZW1haWwiOiJ0ZXN0QGdtYWlsLmNvbSIsInBob25lIjoiKzkxOTg3NjU1NTU1IiwiaWF0IjoxNzU3NzQ3ODcwLCJleHAiOjE3NTc3NTE0NzB9.D-4iwh_G0dMzPX3Etpq8UZtxUSCAgSIjuYgG2slb7yw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "plan_id",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost/qura_properties/payments/subscribe.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"payments",
+								"subscribe.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "status.php",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNSIsInJvbGUiOiJ1c2VyIiwiZW1haWwiOiJ0ZXN0QGdtYWlsLmNvbSIsInBob25lIjoiKzkxOTg3NjU1NTU1IiwiaWF0IjoxNzU3NzQ3ODcwLCJleHAiOjE3NTc3NTE0NzB9.D-4iwh_G0dMzPX3Etpq8UZtxUSCAgSIjuYgG2slb7yw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/qura_properties/payments/status.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"payments",
+								"status.php"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "reports",
+			"item": [
+				{
+					"name": "enquiries.php",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var template = `\r",
+									"<canvas id=\"enquiriesChart\" height=\"75\"></canvas>\r",
+									"\r",
+									"<script src=\"https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js\"></script> \r",
+									"\r",
+									"<script>\r",
+									"    var ctx = document.getElementById(\"enquiriesChart\");\r",
+									"\r",
+									"    var enquiriesChart = new Chart(ctx, {\r",
+									"        type: \"line\",\r",
+									"        data: {\r",
+									"            labels: [],\r",
+									"            datasets: [{\r",
+									"                label: \"Enquiries per Day\",\r",
+									"                data: [],\r",
+									"                \r",
+									"                // Change these colours to customize the chart\r",
+									"                backgroundColor: \"rgba(75,192,192,0.4)\",\r",
+									"                borderColor: \"rgba(75,192,192,1)\",\r",
+									"                borderWidth: 2\r",
+									"            }]\r",
+									"        },\r",
+									"        options: {\r",
+									"            legend: { display: true },\r",
+									"            title: {\r",
+									"                display: true,\r",
+									"                text: 'Enquiries per Day (Last 30 Days)'\r",
+									"            },\r",
+									"            scales: {\r",
+									"                xAxes: [{\r",
+									"                    display: true,\r",
+									"                    scaleLabel: {\r",
+									"                        display: true,\r",
+									"                        labelString: 'Date'\r",
+									"                    }\r",
+									"                }],\r",
+									"                yAxes: [{\r",
+									"                    display: true,\r",
+									"                    scaleLabel: {\r",
+									"                        display: true,\r",
+									"                        labelString: 'Number of Enquiries'\r",
+									"                    }\r",
+									"                }]\r",
+									"            }\r",
+									"        }\r",
+									"\r",
+									"    });\r",
+									"\r",
+									"    // Access the data passed to pm.visualizer.set() from the JavaScript\r",
+									"    pm.getData(function (err, value) {\r",
+									"        enquiriesChart.data.datasets[0].data = value.response.data.enquiries_per_day.datasets[0].data;\r",
+									"        enquiriesChart.data.labels = value.response.data.enquiries_per_day.labels;\r",
+									"        enquiriesChart.update();\r",
+									"    });\r",
+									"\r",
+									"</script>`;\r",
+									"  \r",
+									"function constructVisualizerPayload() {\r",
+									"    var res = pm.response.json();\r",
+									"    \r",
+									"    var visualizerData = {\r",
+									"        // Labels and data for the line chart\r",
+									"        labels: res.data.enquiries_per_day.labels,\r",
+									"        datasets: [{\r",
+									"            label: res.data.enquiries_per_day.datasets[0].label,\r",
+									"            data: res.data.enquiries_per_day.datasets[0].data\r",
+									"        }]\r",
+									"    };\r",
+									"\r",
+									"    return {response: visualizerData};\r",
+									"}\r",
+									"\r",
+									"pm.visualizer.set(template, constructVisualizerPayload());"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNCIsInJvbGUiOiJhZG1pbiIsImVtYWlsIjoicWFkc0BnbWFpbC5jb20iLCJwaG9uZSI6Iis5MTk4NzY1NDMyMTAiLCJpYXQiOjE3NTc3NTA4NzksImV4cCI6MTc1Nzc1NDQ3OX0.yhcugpt91csvbBzRVSxmX_p9EVJPk27978EKnFOcCv8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/qura_properties/reports/enquiries.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"reports",
+								"enquiries.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "properties.php",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var template = `\r",
+									"<canvas id=\"myPieChart\" height=\"75\"></canvas>\r",
+									"\r",
+									"<script src=\"https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js\"></script> \r",
+									"\r",
+									"<script>\r",
+									"    var ctx = document.getElementById(\"myPieChart\");\r",
+									"\r",
+									"    var myPieChart = new Chart(ctx, {\r",
+									"        type: \"pie\",\r",
+									"        data: {\r",
+									"            labels: [],\r",
+									"            datasets: [{\r",
+									"                label: 'Properties Data',\r",
+									"                data: [],\r",
+									"                backgroundColor: [\"#003f5c\", \"#58508d\", \"#bc5090\", \"#ff6361\", \"#ffa600\"],\r",
+									"            }]\r",
+									"        },\r",
+									"        options: {\r",
+									"            title: {\r",
+									"                display: true,\r",
+									"                text: 'Properties Distribution'\r",
+									"            }\r",
+									"        }\r",
+									"    });\r",
+									"\r",
+									"    pm.getData(function (err, value) {\r",
+									"        myPieChart.data.datasets[0].data = value.response.properties_by_category.datasets[0].data;\r",
+									"        myPieChart.data.labels = value.response.properties_by_category.labels;\r",
+									"        myPieChart.update();\r",
+									"    });\r",
+									"\r",
+									"</script>`;\r",
+									"  \r",
+									"function constructVisualizerPayload() {\r",
+									"    var res = pm.response.json();\r",
+									"\r",
+									"    var visualizerData = {\r",
+									"        properties_by_category: res.data.properties_by_category\r",
+									"    };\r",
+									"\r",
+									"    return {response: visualizerData};\r",
+									"}\r",
+									"\r",
+									"pm.visualizer.set(template, constructVisualizerPayload());"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNCIsInJvbGUiOiJhZG1pbiIsImVtYWlsIjoicWFkc0BnbWFpbC5jb20iLCJwaG9uZSI6Iis5MTk4NzY1NDMyMTAiLCJpYXQiOjE3NTc3NTA4NzksImV4cCI6MTc1Nzc1NDQ3OX0.yhcugpt91csvbBzRVSxmX_p9EVJPk27978EKnFOcCv8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/qura_properties/reports/properties.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"reports",
+								"properties.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "revenue.php",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var template = `\r",
+									"<canvas id=\"revenueChart\" height=\"75\"></canvas>\r",
+									"\r",
+									"<script src=\"https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js\"></script> \r",
+									"\r",
+									"<script>\r",
+									"    var ctx = document.getElementById(\"revenueChart\");\r",
+									"\r",
+									"    var revenueChart = new Chart(ctx, {\r",
+									"        type: \"line\",\r",
+									"        data: {\r",
+									"            labels: [],\r",
+									"            datasets: [{\r",
+									"                label: \"\",\r",
+									"                data: [],\r",
+									"                // Change these colours to customize the chart\r",
+									"                borderColor: \"#003f5c\",\r",
+									"                fill: false\r",
+									"            }]\r",
+									"        },\r",
+									"        options: {\r",
+									"            legend: { display: true },\r",
+									"            title: {\r",
+									"                display: true,\r",
+									"                text: 'Revenue Over Time'\r",
+									"            },\r",
+									"            scales: {\r",
+									"                xAxes: [{\r",
+									"                    display: true,\r",
+									"                    scaleLabel: {\r",
+									"                        display: true,\r",
+									"                        labelString: 'Time'\r",
+									"                    }\r",
+									"                }],\r",
+									"                yAxes: [{\r",
+									"                    display: true,\r",
+									"                    scaleLabel: {\r",
+									"                        display: true,\r",
+									"                        labelString: 'Revenue'\r",
+									"                    }\r",
+									"                }]\r",
+									"            }\r",
+									"        }\r",
+									"    });\r",
+									"\r",
+									"    pm.getData(function (err, value) {\r",
+									"        revenueChart.data.datasets[0].data = value.response.revenue_over_time.datasets[0].data;\r",
+									"        revenueChart.data.labels = value.response.revenue_over_time.labels;\r",
+									"        revenueChart.update();\r",
+									"    });\r",
+									"\r",
+									"</script>`;\r",
+									"  \r",
+									"function constructVisualizerPayload() {\r",
+									"    var res = pm.response.json();\r",
+									"    \r",
+									"    var visualizerData = {\r",
+									"        revenue_over_time: res.data.revenue_over_time\r",
+									"    };\r",
+									"\r",
+									"    return {response: visualizerData};\r",
+									"}\r",
+									"\r",
+									"pm.visualizer.set(template, constructVisualizerPayload());"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNCIsInJvbGUiOiJhZG1pbiIsImVtYWlsIjoicWFkc0BnbWFpbC5jb20iLCJwaG9uZSI6Iis5MTk4NzY1NDMyMTAiLCJpYXQiOjE3NTc3NTA4NzksImV4cCI6MTc1Nzc1NDQ3OX0.yhcugpt91csvbBzRVSxmX_p9EVJPk27978EKnFOcCv8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/qura_properties/reports/revenue.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"reports",
+								"revenue.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "users.php",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var template = `\r",
+									"<canvas id=\"lineChart\" height=\"75\"></canvas>\r",
+									"\r",
+									"<script src=\"https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js\"></script> \r",
+									"\r",
+									"<script>\r",
+									"    var ctxLine = document.getElementById(\"lineChart\");\r",
+									"\r",
+									"    var lineChart = new Chart(ctxLine, {\r",
+									"        type: \"line\",\r",
+									"        data: {\r",
+									"            labels: {{response.data.users_by_signup_month.labels}},\r",
+									"            datasets: [{\r",
+									"                label: \"Users by Signup Month\",\r",
+									"                data: {{response.data.users_by_signup_month.datasets.0.data}},\r",
+									"                borderColor: \"#ff6361\",\r",
+									"                fill: false,\r",
+									"            }]\r",
+									"        },\r",
+									"        options: {\r",
+									"            legend: { display: true },\r",
+									"            title: {\r",
+									"                display: true,\r",
+									"                text: 'Users by Signup Month'\r",
+									"            },\r",
+									"            scales: {\r",
+									"                xAxes: [{\r",
+									"                    display: true,\r",
+									"                    scaleLabel: {\r",
+									"                        display: true,\r",
+									"                        labelString: 'Month'\r",
+									"                    }\r",
+									"                }],\r",
+									"                yAxes: [{\r",
+									"                    display: true,\r",
+									"                    scaleLabel: {\r",
+									"                        display: true,\r",
+									"                        labelString: 'Number of Users'\r",
+									"                    }\r",
+									"                }]\r",
+									"            }\r",
+									"        }\r",
+									"    });\r",
+									"\r",
+									"</script>`;\r",
+									"var template = `\r",
+									"<canvas id=\"signupChart\" height=\"75\"></canvas>\r",
+									"<canvas id=\"propertiesChart\" height=\"75\"></canvas>\r",
+									"\r",
+									"<script src=\"https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js\"></script> \r",
+									"\r",
+									"<script>\r",
+									"    var ctx1 = document.getElementById(\"signupChart\");\r",
+									"    var ctx2 = document.getElementById(\"propertiesChart\");\r",
+									"\r",
+									"    var signupChart = new Chart(ctx1, {\r",
+									"        type: \"bar\",\r",
+									"        data: {\r",
+									"            labels: [],\r",
+									"            datasets: [{\r",
+									"                label: \"Users by Signup Month\",\r",
+									"                data: [],\r",
+									"                backgroundColor: [\"#003f5c\", \"#58508d\", \"#bc5090\", \"#ff6361\", \"#ffa600\"],\r",
+									"            }]\r",
+									"        },\r",
+									"        options: {\r",
+									"            legend: { display: true },\r",
+									"            title: {\r",
+									"                display: true,\r",
+									"                text: 'Users by Signup Month'\r",
+									"            },\r",
+									"            scales: {\r",
+									"                xAxes: [{\r",
+									"                    display: true,\r",
+									"                    scaleLabel: {\r",
+									"                        display: true,\r",
+									"                        labelString: 'Months'\r",
+									"                    }\r",
+									"                }],\r",
+									"                yAxes: [{\r",
+									"                    display: true,\r",
+									"                    scaleLabel: {\r",
+									"                        display: true,\r",
+									"                        labelString: 'Number of Users'\r",
+									"                    }\r",
+									"                }]\r",
+									"            }\r",
+									"        }\r",
+									"    });\r",
+									"\r",
+									"    var propertiesChart = new Chart(ctx2, {\r",
+									"        type: \"doughnut\",\r",
+									"        data: {\r",
+									"            labels: [],\r",
+									"            datasets: [{\r",
+									"                label: \"Properties per User Distribution\",\r",
+									"                data: [],\r",
+									"                backgroundColor: [\"#003f5c\", \"#58508d\", \"#bc5090\", \"#ff6361\", \"#ffa600\"],\r",
+									"            }]\r",
+									"        },\r",
+									"        options: {\r",
+									"            legend: { display: true },\r",
+									"            title: {\r",
+									"                display: true,\r",
+									"                text: 'Properties per User Distribution'\r",
+									"            }\r",
+									"        }\r",
+									"    });\r",
+									"\r",
+									"    pm.getData(function (err, value) {\r",
+									"        signupChart.data.labels = value.response.data.users_by_signup_month.labels;\r",
+									"        signupChart.data.datasets[0].data = value.response.data.users_by_signup_month.datasets[0].data;\r",
+									"        signupChart.update();\r",
+									"\r",
+									"        propertiesChart.data.labels = value.response.data.properties_per_user_distribution.labels.map(String);\r",
+									"        propertiesChart.data.datasets[0].data = value.response.data.properties_per_user_distribution.datasets[0].data;\r",
+									"        propertiesChart.update();\r",
+									"    });\r",
+									"</script>`;\r",
+									"\r",
+									"function constructVisualizerPayload() {\r",
+									"    var res = pm.response.json();\r",
+									"    \r",
+									"    var visualizerData = {\r",
+									"        data: res.data\r",
+									"    };\r",
+									"\r",
+									"    return {response: visualizerData};\r",
+									"}\r",
+									"\r",
+									"pm.visualizer.set(template, constructVisualizerPayload());"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNCIsInJvbGUiOiJhZG1pbiIsImVtYWlsIjoicWFkc0BnbWFpbC5jb20iLCJwaG9uZSI6Iis5MTk4NzY1NDMyMTAiLCJpYXQiOjE3NTc3NTA4NzksImV4cCI6MTc1Nzc1NDQ3OX0.yhcugpt91csvbBzRVSxmX_p9EVJPk27978EKnFOcCv8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/qura_properties/reports/users.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"reports",
+								"users.php"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "users",
+			"item": [
+				{
+					"name": "view.php",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNSIsInJvbGUiOiJ1c2VyIiwiZW1haWwiOiJ0ZXN0QGdtYWlsLmNvbSIsInBob25lIjoiKzkxOTg3NjU1NTU1IiwiaWF0IjoxNzU3NzU5ODA3LCJleHAiOjE3NTc3NjM0MDd9.roSCsYZun6ceqwdrfqJN4sJoeQu7Si7CCjnE2_JE5wc",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/qura_properties/users/view.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"users",
+								"view.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update.php",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNSIsInJvbGUiOiJ1c2VyIiwiZW1haWwiOiJ0ZXN0QGdtYWlsLmNvbSIsInBob25lIjoiKzkxOTg3NjU1NTU1IiwiaWF0IjoxNzU3NzU5ODA3LCJleHAiOjE3NTc3NjM0MDd9.roSCsYZun6ceqwdrfqJN4sJoeQu7Si7CCjnE2_JE5wc",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"user_id\": 5,\r\n  \"name\": \"test_updated\",\r\n  \"email\": \"test@gmail.com\",\r\n  \"phone\": \"+91987655555\",\r\n  \"current_password\": \"Test@123\",\r\n  \"new_password\": \"Newtest@123\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/qura_properties/users/update.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"users",
+								"update.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "search_user.php",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiNSIsInJvbGUiOiJ1c2VyIiwiZW1haWwiOiJ0ZXN0QGdtYWlsLmNvbSIsInBob25lIjoiKzkxOTg3NjU1NTU1IiwiaWF0IjoxNzU3NzU5ODA3LCJleHAiOjE3NTc3NjM0MDd9.roSCsYZun6ceqwdrfqJN4sJoeQu7Si7CCjnE2_JE5wc",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/qura_properties/users/search_user.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"users",
+								"search_user.php"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "views",
+			"item": [
+				{
+					"name": "track.php",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Qads\",\r\n  \"email\": \"Qads@gmail.com\",\r\n  \"password\": \"Qads@123\",\r\n  \"phone\": \"+919874563210\"\r\n}\r\n"
+						},
+						"url": {
+							"raw": "http://localhost/qura_properties/views/track.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"views",
+								"track.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "status.php",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Qads\",\r\n  \"email\": \"Qads@gmail.com\",\r\n  \"password\": \"Qads@123\",\r\n  \"phone\": \"+919874563210\"\r\n}\r\n"
+						},
+						"url": {
+							"raw": "http://localhost/qura_properties/views/status.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"qura_properties",
+								"views",
+								"status.php"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
