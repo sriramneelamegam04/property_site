@@ -28,8 +28,8 @@ if (isset($_SERVER['CONTENT_TYPE']) && strpos($_SERVER['CONTENT_TYPE'], 'applica
 }
 
 // ✅ Helpers
-function clean($data) { return trim($data); } // keep original case
-function cleanLower($data) { return strtolower(trim($data)); } // for duplicates
+function clean($data) { return trim($data); }
+function cleanLower($data) { return strtolower(trim($data)); }
 
 function check_required($fields, $source) {
     foreach($fields as $field) {
@@ -73,6 +73,22 @@ function uploadFile($file, $folder="uploads", $allowedTypes=[], $maxSizeMB=5) {
     return '';
 }
 
+// ✅ Room uploads (max 2 each)
+function uploadRoomFiles($roomKey){
+    $result = ["",""];
+    if(isset($_FILES[$roomKey])){
+        $files = normalizeFilesArray($_FILES[$roomKey]);
+        if(count($files) > 2){
+            echo json_encode(["success"=>false,"msg"=>"Max 2 files allowed for $roomKey"]); exit;
+        }
+        foreach($files as $i=>$file){
+            $up = uploadFile($file,"uploads",["jpg","jpeg","png"],10);
+            if($up) $result[$i] = $up;
+        }
+    }
+    return $result;
+}
+
 // 🔑 Ownership rule
 $user_id = ($user['role'] === 'admin' && isset($_POST['user_id']))
     ? intval($_POST['user_id'])
@@ -89,13 +105,11 @@ $logic2 = [2,3,4];   // land, plot, commercial building
 if(in_array($category_id, $logic1)) {
     // ✅ All fields required
     check_required(
-        ["property_name","property_address","description","latitude","longitude","beds","baths","sqft","parking","year_built","price"],
+        ["property_name","property_address","description","beds","baths","sqft","parking","year_built","price"],
         $_POST
     );
 
     $description   = clean($_POST['description']);
-    $latitude      = floatval($_POST['latitude']);
-    $longitude     = floatval($_POST['longitude']);
     $beds          = intval($_POST['beds']);
     $baths         = intval($_POST['baths']);
     $sqft          = intval($_POST['sqft']);
@@ -103,15 +117,18 @@ if(in_array($category_id, $logic1)) {
     $year_built    = intval($_POST['year_built']);
     $price         = floatval($_POST['price']);
 
-    // ✅ Duplicate check
+    // ✅ Duplicate check without latitude/longitude
     $dupCheck = $conn->prepare("SELECT property_id FROM properties 
-        WHERE LOWER(property_name)=? AND LOWER(property_address)=? 
-        AND latitude=? AND longitude=? AND price=? LIMIT 1");
+        WHERE LOWER(property_name)=? AND LOWER(property_address)=? AND price=? LIMIT 1");
     $pnLower = cleanLower($property_name);
     $paLower = cleanLower($property_address);
-    $dupCheck->bind_param("sssdd",$pnLower,$paLower,$latitude,$longitude,$price);
-    $dupCheck->execute(); $dupCheck->store_result();
-    if ($dupCheck->num_rows > 0) { echo json_encode(["success"=>false,"msg"=>"Duplicate property exists"]); exit; }
+    $dupCheck->bind_param("ssd", $pnLower, $paLower, $price);
+    $dupCheck->execute(); 
+    $dupCheck->store_result();
+    if ($dupCheck->num_rows > 0) { 
+        echo json_encode(["success"=>false,"msg"=>"Duplicate property exists"]); 
+        exit; 
+    }
     $dupCheck->close();
 
     // ✅ Uploads
@@ -135,18 +152,37 @@ if(in_array($category_id, $logic1)) {
     $gallery_json   = json_encode($gallery);
     $documents_json = json_encode($documents);
 
+    // ✅ Room uploads
+    list($living_room1,$living_room2) = uploadRoomFiles("living_room");
+    list($kitchen1,$kitchen2)         = uploadRoomFiles("kitchen");
+    list($bedroom1,$bedroom2)         = uploadRoomFiles("bedroom");
+    list($bathroom1,$bathroom2)       = uploadRoomFiles("bathroom");
+    list($pooja_hall1,$pooja_hall2)   = uploadRoomFiles("pooja_hall");
+
+    // ✅ Insert query fixed (24 types for 24 values)
     $sql = "INSERT INTO properties 
-      (user_id,category_id,type_id,property_name,property_address,description,latitude,longitude,beds,baths,sqft,parking,year_built,price,property_thumbnail,gallery_imgs,property_documents) 
-      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+      (user_id,category_id,type_id,property_name,property_address,description,
+       beds,baths,sqft,parking,year_built,price,
+       property_thumbnail,gallery_imgs,property_documents,
+       living_room1,living_room2,kitchen1,kitchen2,
+       bedroom1,bedroom2,bathroom1,bathroom2,pooja_hall1,pooja_hall2) 
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+
     $stmt = $conn->prepare($sql);
     $stmt->bind_param(
-        "iiisssddiiiidssss",
-        $user_id,$category_id,$type_id,
-        $property_name,$property_address,$description,
-        $latitude,$longitude,
-        $beds,$baths,$sqft,$parking,$year_built,
-        $price,$thumbnail,$gallery_json,$documents_json
-    );
+    "iiisssiiiiidsssssssssssss",
+    $user_id,$category_id,$type_id,
+    $property_name,$property_address,$description,
+    $beds,$baths,$sqft,$parking,$year_built,
+    $price,$thumbnail,$gallery_json,$documents_json,
+    $living_room1,$living_room2,
+    $kitchen1,$kitchen2,
+    $bedroom1,$bedroom2,
+    $bathroom1,$bathroom2,
+    $pooja_hall1,$pooja_hall2
+);
+
+
 
 } elseif(in_array($category_id,$logic2)) {
     // ✅ All fields required
@@ -190,15 +226,19 @@ if(in_array($category_id, $logic1)) {
     $documents_json = json_encode($documents);
 
     $sql = "INSERT INTO properties 
-      (user_id,category_id,type_id,property_name,property_address,ownership_details,amenities,sqft,acres,property_thumbnail,gallery_imgs,property_documents,description,price) 
+      (user_id,category_id,type_id,property_name,property_address,
+       ownership_details,amenities,sqft,acres,
+       property_thumbnail,gallery_imgs,property_documents,
+       description,price) 
       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+
     $stmt = $conn->prepare($sql);
-$stmt->bind_param(
-    "iiissssddssssd",
-    $user_id,$category_id,$type_id,$property_name,$property_address,
-    $ownership_details,$amenities,$sqft,$acres,$thumbnail,$gallery_json,
-    $documents_json,$description,$price
-);
+    $stmt->bind_param(
+        "iiissssddssssd",
+        $user_id,$category_id,$type_id,$property_name,$property_address,
+        $ownership_details,$amenities,$sqft,$acres,$thumbnail,$gallery_json,
+        $documents_json,$description,$price
+    );
 
 } else {
     echo json_encode(["success"=>false,"msg"=>"Invalid category"]); exit;

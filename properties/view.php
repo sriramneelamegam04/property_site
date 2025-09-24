@@ -4,7 +4,7 @@ require '../config/db.php'; // centralized DB config
 
 // ✅ Only allow GET requests
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
-    http_response_code(405); // Method Not Allowed
+    http_response_code(405);
     echo json_encode([
         "success" => false,
         "msg" => "Method not allowed. Use GET."
@@ -56,6 +56,24 @@ $property['amenities']          = json_decode($property['amenities'], true) ?: [
 
 // Add thumbnail URL alias
 $property['thumbnail_url'] = $property['property_thumbnail'];
+
+// ✅ Group room images
+$property['rooms'] = [
+    "living_room" => array_values(array_filter([$property['living_room1'], $property['living_room2']])),
+    "kitchen"     => array_values(array_filter([$property['kitchen1'], $property['kitchen2']])),
+    "bedroom"     => array_values(array_filter([$property['bedroom1'], $property['bedroom2']])),
+    "bathroom"    => array_values(array_filter([$property['bathroom1'], $property['bathroom2']])),
+    "pooja_hall"  => array_values(array_filter([$property['pooja_hall1'], $property['pooja_hall2']]))
+];
+
+// ✅ Optional: remove raw columns if you don’t want them in response
+unset(
+    $property['living_room1'],$property['living_room2'],
+    $property['kitchen1'],$property['kitchen2'],
+    $property['bedroom1'],$property['bedroom2'],
+    $property['bathroom1'],$property['bathroom2'],
+    $property['pooja_hall1'],$property['pooja_hall2']
+);
 
 // ✅ Final response
 echo json_encode([

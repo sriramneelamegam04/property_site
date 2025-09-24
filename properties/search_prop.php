@@ -1,9 +1,10 @@
 <?php
 header("Content-Type: application/json");
+require '../config/db.php'; // centralized DB config
 
 // ✅ Only allow GET requests
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
-    http_response_code(405); // Method Not Allowed
+    http_response_code(405); 
     echo json_encode([
         "success" => false,
         "msg" => "Method not allowed. Use GET."
@@ -11,10 +12,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     exit;
 }
 
-require '../config/db.php'; // central DB config
-
 if ($conn->connect_error) {
-    die(json_encode(["success" => false, "msg" => $conn->connect_error]));
+    echo json_encode(["success" => false, "msg" => $conn->connect_error]);
+    exit;
 }
 
 // 📌 Accept filters via GET
@@ -72,8 +72,14 @@ $stmt->execute();
 $total = intval($stmt->get_result()->fetch_assoc()['cnt']);
 $stmt->close();
 
-// ✅ Fetch paginated data
-$sql = "SELECT property_id, property_name, property_address, price, category_id, type_id, property_thumbnail, beds, baths, sqft
+// ✅ Fetch paginated data (include new room columns)
+$sql = "SELECT property_id, property_name, property_address, price, category_id, type_id,
+               property_thumbnail, beds, baths, sqft,
+               living_room1,living_room2,
+               kitchen1,kitchen2,
+               bedroom1,bedroom2,
+               bathroom1,bathroom2,
+               pooja_hall1,pooja_hall2
         FROM properties
         WHERE " . implode(" AND ", $where) . "
         ORDER BY created_at DESC
@@ -94,6 +100,27 @@ $res = $stmt->get_result();
 
 $list = [];
 while ($row = $res->fetch_assoc()) {
+    // Group room images
+    $row['rooms'] = [
+        "living_room" => array_values(array_filter([$row['living_room1'], $row['living_room2']])),
+        "kitchen"     => array_values(array_filter([$row['kitchen1'], $row['kitchen2']])),
+        "bedroom"     => array_values(array_filter([$row['bedroom1'], $row['bedroom2']])),
+        "bathroom"    => array_values(array_filter([$row['bathroom1'], $row['bathroom2']])),
+        "pooja_hall"  => array_values(array_filter([$row['pooja_hall1'], $row['pooja_hall2']]))
+    ];
+
+    // Remove raw columns
+    unset(
+        $row['living_room1'],$row['living_room2'],
+        $row['kitchen1'],$row['kitchen2'],
+        $row['bedroom1'],$row['bedroom2'],
+        $row['bathroom1'],$row['bathroom2'],
+        $row['pooja_hall1'],$row['pooja_hall2']
+    );
+
+    // Add alias for thumbnail
+    $row['thumbnail_url'] = $row['property_thumbnail'];
+
     $list[] = $row;
 }
 $stmt->close();

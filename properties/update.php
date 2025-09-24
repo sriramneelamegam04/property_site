@@ -30,8 +30,8 @@ if (isset($_SERVER['CONTENT_TYPE']) && strpos($_SERVER['CONTENT_TYPE'], 'applica
 }
 
 // 🔹 Helpers
-function clean($data) { return trim($data); } // keep case
-function cleanLower($data) { return strtolower(trim($data)); } // for duplicate check
+function clean($data) { return trim($data); }
+function cleanLower($data) { return strtolower(trim($data)); }
 
 function normalizeFilesArray($files){
     $out=[]; 
@@ -64,6 +64,20 @@ function uploadFile($file,$folder="uploads",$allowed=[],$maxMB=5){
     return '';
 }
 
+// ✅ Room upload helper (max 2 files per room)
+function uploadRoomFiles($key){
+    $paths = ["",""];
+    if(isset($_FILES[$key])){
+        $files = normalizeFilesArray($_FILES[$key]);
+        if(count($files) > 2){ echo json_encode(["success"=>false,"msg"=>"Max 2 files allowed for $key"]); exit; }
+        foreach($files as $i=>$file){
+            $up = uploadFile($file,"uploads",["jpg","jpeg","png"],10);
+            if($up) $paths[$i] = $up;
+        }
+    }
+    return $paths;
+}
+
 // ✅ Required property_id
 if(!isset($_POST['property_id'])){ echo json_encode(["success"=>false,"msg"=>"Missing property_id"]); exit; }
 $property_id = intval($_POST['property_id']);
@@ -82,10 +96,10 @@ if ($user['role'] !== 'admin' && $old['user_id'] != $user['user_id']) {
     exit;
 }
 
-// 🔹 Allowed update fields
+// 🔹 Allowed update fields (no latitude/longitude)
 $allowed_fields = [
   "user_id","category_id","type_id","property_name","property_address","description",
-  "latitude","longitude","beds","baths","sqft","parking","year_built","price",
+  "beds","baths","sqft","parking","year_built","price",
   "ownership_details","amenities","acres"
 ];
 
@@ -98,7 +112,7 @@ foreach($allowed_fields as $f){
         }
         $updates[] = "$f = ?";
         if(in_array($f, ['user_id','category_id','type_id','beds','baths','parking','year_built'])) { $types .= "i"; $vals[] = intval($val); }
-        elseif(in_array($f, ['latitude','longitude','sqft','acres','price'])) { $types .= "d"; $vals[] = floatval($val); }
+        elseif(in_array($f, ['sqft','acres','price'])) { $types .= "d"; $vals[] = floatval($val); }
         else { $types .= "s"; $vals[] = $val; }
     }
 }
@@ -127,39 +141,19 @@ if(isset($_FILES['property_documents'])){
     $updates[]="property_documents=?"; $types.="s"; $vals[]=json_encode($documents);
 }
 
-// 🚨 Duplicate prevention
+// 🔹 Room images (only for logic1 categories)
 $category_id = intval($_POST['category_id'] ?? $old['category_id']);
 $logic1 = [1,5,6,7]; 
-$logic2 = [2,3,4];
 
-if(in_array($category_id, $logic1)){
-    $name = cleanLower($_POST['property_name'] ?? $old['property_name']);
-    $addr = cleanLower($_POST['property_address'] ?? $old['property_address']);
-    $lat = floatval($_POST['latitude'] ?? $old['latitude']);
-    $lng = floatval($_POST['longitude'] ?? $old['longitude']);
-    $price = floatval($_POST['price'] ?? $old['price']);
-
-    $dup = $conn->prepare("SELECT property_id FROM properties 
-        WHERE LOWER(property_name)=? AND LOWER(property_address)=? 
-        AND latitude=? AND longitude=? AND price=? 
-        AND property_id<>? LIMIT 1");
-    $dup->bind_param("ssdddi",$name,$addr,$lat,$lng,$price,$property_id);
-    $dup->execute(); $dup->store_result();
-    if($dup->num_rows > 0){ echo json_encode(["success"=>false,"msg"=>"Duplicate property exists"]); exit; }
-    $dup->close();
-}
-elseif(in_array($category_id, $logic2)){
-    $addr = cleanLower($_POST['property_address'] ?? $old['property_address']);
-    $sqft = floatval($_POST['sqft'] ?? $old['sqft']);
-    $acres = floatval($_POST['acres'] ?? $old['acres']);
-
-    $dup = $conn->prepare("SELECT property_id FROM properties 
-        WHERE LOWER(property_address)=? AND sqft=? AND acres=? 
-        AND property_id<>? LIMIT 1");
-    $dup->bind_param("sddi",$addr,$sqft,$acres,$property_id);
-    $dup->execute(); $dup->store_result();
-    if($dup->num_rows > 0){ echo json_encode(["success"=>false,"msg"=>"Duplicate property exists"]); exit; }
-    $dup->close();
+if(in_array($category_id,$logic1)){
+    $roomFields = [
+        "living_room","kitchen","bedroom","bathroom","pooja_hall"
+    ];
+    foreach($roomFields as $room){
+        list($r1,$r2) = uploadRoomFiles($room);
+        if($r1){ $updates[] = "{$room}1=?"; $types.="s"; $vals[]=$r1; }
+        if($r2){ $updates[] = "{$room}2=?"; $types.="s"; $vals[]=$r2; }
+    }
 }
 
 // ✅ Ensure at least one update
@@ -168,6 +162,7 @@ if(empty($updates)){ echo json_encode(["success"=>false,"msg"=>"No fields to upd
 // 🔹 Final SQL UPDATE
 $sql = "UPDATE properties SET " . implode(", ", $updates) . " WHERE property_id=?";
 $types .= "i"; $vals[] = $property_id;
+
 $stmt = $conn->prepare($sql);
 if($stmt === false){ echo json_encode(["success"=>false,"msg"=>$conn->error]); exit; }
 
